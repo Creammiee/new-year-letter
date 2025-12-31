@@ -59,7 +59,7 @@ confirmBtn.onclick = () => {
     if (name === HONEY_NAME && pass === SECRET_PHRASE) {
         verify.style.display = "none";
         title.textContent = "💗 For You";
-        startTimer(); // ✅ START TIMER
+        startTimer(); // ⏱️ start countdown or open letter
     } else {
         error.textContent = "This page isn’t meant for you.";
     }
@@ -72,7 +72,7 @@ function getPHTime() {
     );
 }
 
-// ================= TIMER =================
+// ================= TIMER (12 AM ONWARDS FIXED) =================
 let countdownStarted = false;
 let countdownInterval = null;
 
@@ -80,17 +80,28 @@ function startTimer() {
     if (countdownStarted) return;
     countdownStarted = true;
 
+    const now = getPHTime();
+
+    // 🎯 Target: Jan 1, 12:00 AM (current New Year)
+    const target = new Date(
+        now.getFullYear(),
+        0, 1, 0, 0, 0
+    );
+
+    // ✅ If already 12:00 AM or later → open letter immediately
+    if (now >= target) {
+        timer.style.display = "none";
+        title.textContent = "🎆 Happy New Year";
+        showLetter();
+        return;
+    }
+
+    // ⏱️ Before midnight → show countdown
     timer.style.display = "block";
 
     countdownInterval = setInterval(() => {
-        const now = getPHTime();
-
-        const target = new Date(
-            now.getFullYear() + 1,
-            0, 1, 0, 0, 0
-        );
-
-        const diff = target - now;
+        const current = getPHTime();
+        const diff = target - current;
 
         if (diff <= 0) {
             clearInterval(countdownInterval);
